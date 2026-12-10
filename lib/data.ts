@@ -88,7 +88,7 @@ export const projects: Project[] = [
     role: "Architect & lead engineer",
     featured: true,
     context:
-      "A self-hosted investigation platform for law-enforcement and government analysts to trace stolen or illicit funds across chains, flag scam entities, and produce AI-assisted investigation briefings — designed to run air-gapped, because the addresses an investigator looks up reveal who they're pursuing. The development environment is hosted on AWS EC2.",
+      "A self-hosted investigation platform for law-enforcement and government analysts to trace stolen or illicit funds across chains, flag scam entities, and produce AI-assisted investigation briefings. The development environment is hosted on AWS EC2.",
     highlights: [
       "Pathfinder trace engine: seed an address and it walks the money-flow graph N hops outward automatically, stored as an openCypher graph on Postgres (Apache AGE) behind a swappable GraphStore interface.",
       "Watchtower scam flagging: flags are published as events over NATS JetStream; flagged entities are marked across every open trace graph and pushed live to investigators via Socket.IO.",
