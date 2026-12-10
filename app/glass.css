@@ -397,3 +397,71 @@ kbd {
     filter: blur(60px);
   }
 }
+
+/* ───────── Nav lens: the glass drop behind the active link (Nav.tsx) ───────── */
+.nav-links {
+  position: relative;
+  isolation: isolate;
+}
+.nav-links a {
+  position: relative;
+  z-index: 1;
+  transition: color 0.35s ease, background 0.25s ease, scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.nav-links a.on {
+  color: var(--text);
+  background: transparent;
+  box-shadow: none;
+}
+.nav-links a:not(.on):hover {
+  background: color-mix(in srgb, var(--text) 5%, transparent);
+  box-shadow: none;
+}
+.nav-links a:active {
+  scale: 0.94;
+  transition-duration: 0.1s;
+}
+.nav-lens {
+  --lens-glow: 0;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  z-index: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  opacity: 0;
+  transition: opacity 0.35s ease, scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.02) 55%, rgba(255, 255, 255, 0.06)),
+    color-mix(in srgb, var(--text) calc(9% + var(--lens-glow) * 6%), transparent);
+  border: 1px solid var(--glass-edge);
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.28) inset, 0 -1px 0 0 rgba(255, 255, 255, 0.06) inset,
+    0 6px 16px -8px rgba(0, 0, 0, calc(0.35 + var(--lens-glow) * 0.25)),
+    0 0 calc(var(--lens-glow) * 18px) color-mix(in srgb, var(--accent) calc(var(--lens-glow) * 45%), transparent);
+  will-change: transform, width;
+}
+.nav-lens.on {
+  opacity: 1;
+}
+/* Pressing a link swells the lens a touch, like pressing into liquid */
+.nav-links:active .nav-lens {
+  scale: 1.06 1.14;
+  transition-duration: 0.12s;
+}
+:root[data-theme="light"] .nav-lens {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.55)),
+    color-mix(in srgb, var(--accent) calc(4% + var(--lens-glow) * 8%), transparent);
+  box-shadow: 0 1px 0 0 #fff inset, 0 4px 14px -6px rgba(30, 41, 59, calc(0.18 + var(--lens-glow) * 0.15)),
+    0 0 calc(var(--lens-glow) * 16px) color-mix(in srgb, var(--accent) calc(var(--lens-glow) * 40%), transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-lens {
+    transition: opacity 0.2s ease;
+  }
+  .nav-links:active .nav-lens,
+  .nav-links a:active {
+    scale: none;
+  }
+}
