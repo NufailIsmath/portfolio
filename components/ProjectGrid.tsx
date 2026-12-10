@@ -55,6 +55,11 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
                 <span key={s}>{s}</span>
               ))}
             </div>
+            {p.repo && (
+              <a className="small mono" href={p.repo} target="_blank" rel="noreferrer">
+                View on GitHub ↗
+              </a>
+            )}
           </article>
         ))}
       </div>

@@ -44,6 +44,7 @@ export type Project = {
   stack: string[];
   tags: ("Blockchain" | "Backend" | "Mobile" | "Frontend" | "AI" | "DevOps")[];
   featured?: boolean;
+  repo?: string;
   architecture?: { layer: string; items: string[] }[];
 };
 
@@ -134,6 +135,38 @@ export const projects: Project[] = [
       "NativeWind",
     ],
     tags: ["Blockchain", "Backend", "Mobile"],
+  },
+  {
+    slug: "localmind-ai",
+    name: "LocalMind AI (CL Buddy)",
+    tagline: "AI work assistant — leave requests, HR approvals, email drafts and policy answers",
+    period: "2026",
+    role: "Architect & sole engineer",
+    repo: "https://github.com/NufailIsmath/localMind-AI",
+    context:
+      "An AI work buddy for everyone at the company: request leave and check balances, let HR approve or reject requests, draft emails to the right people, and get step-by-step help on work issues grounded in company policy and regulations.",
+    highlights: [
+      "OpenAI-powered agent with native tool calling: an orchestrator runs the LLM ⇄ tool loop over a registry with Zod-validated args, role-based permissions, timeouts and a PostgreSQL audit log of every call.",
+      "Hand-written RAG pipeline (extract → chunk → embed → Qdrant) exposed as a search_knowledge tool, so answers cite the exact policy passages; an evaluation harness tracks Hit@k, MRR and citation accuracy.",
+      "Leave workflow: the model can only propose a request card — the user submits, HR approves or rejects in their inbox and the card updates live. Server-side balance, clash and self-approval checks, with a per-person lock against double-booking.",
+      "Guardrails with Llama Guard 3 on every message and answer, layered behind word-list rules — fails closed, steers chat back to professional, and answers anyone in distress with support instead of a refusal.",
+      "Document-level access control (groups + clearance levels) enforced in Qdrant and re-checked in PostgreSQL, so the model never sees what the user can't; email drafts use only real directory contacts.",
+      "Transactional outbox syncing leave changes to the HR system with ordered, idempotent retries; 280+ unit, integration and Playwright E2E tests.",
+    ],
+    stack: [
+      "OpenAI API",
+      "RAG",
+      "Tool calling",
+      "Llama Guard 3",
+      "Qdrant",
+      "Fastify",
+      "TypeScript",
+      "Prisma",
+      "PostgreSQL",
+      "Next.js 16",
+      "Docker Compose",
+    ],
+    tags: ["AI", "Backend", "Frontend"],
   },
   {
     slug: "deedx",
@@ -294,7 +327,10 @@ export const skills: { domain: string; blurb: string; items: string[] }[] = [
     blurb: "Putting LLMs into products with grounded, verifiable output.",
     items: [
       "Claude API",
+      "OpenAI API",
+      "RAG (embeddings + Qdrant)",
       "Tool use & structured output",
+      "Guardrails (Llama Guard 3)",
       "Prompt caching",
       "Grounded / cited answers",
       "Prompt-injection hardening",
