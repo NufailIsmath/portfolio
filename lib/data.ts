@@ -22,7 +22,7 @@ export const profile = {
   headline:
     "I build AI agents, blockchain systems and the production backends and infrastructure that run them.",
   summary:
-    "Software engineer with 7 years of experience across blockchain, backend and full-stack development. I've delivered 10+ projects and owned multiple blockchain and backend systems end to end — from requirement gathering and architecture, through smart contracts and APIs, to deployment and server operations. I build AI products too: LLM agents with tool calling, RAG over company knowledge and safety guardrails. I run what I build, from Docker and Kubernetes to server configuration and maintenance. Currently leading blockchain and backend work at Coding Legends and building Aegis, an AI-assisted blockchain forensics platform.",
+    "Software engineer with 7 years of experience across blockchain, backend and full-stack development. I've delivered 10+ projects and owned multiple blockchain and backend systems end to end — from requirement gathering and architecture, through smart contracts and APIs, to deployment and server operations. I build AI products too: LLM agents with tool calling, RAG over company knowledge and safety guardrails. I run what I build: deploying and maintaining servers on AWS EC2, storing files in S3, and working with Docker and Kubernetes. Currently leading blockchain and backend work at Coding Legends and building Aegis, an AI-assisted blockchain forensics platform.",
 };
 
 // The four things I do. Shown near the top of the page so the mix is clear at a glance.
@@ -48,7 +48,7 @@ export const focus = [
   {
     key: "DevOps",
     title: "DevOps",
-    body: "Docker, Kubernetes on GCP, server configuration, deployment and keeping production running.",
+    body: "AWS EC2 and S3, Docker, Kubernetes on GCP, server configuration, deployment and keeping production running.",
     proof: { label: "Private IPFS on GKE", href: "#work" },
   },
 ];
@@ -365,6 +365,8 @@ export const skills: { domain: string; blurb: string; items: string[] }[] = [
     domain: "DevOps & Cloud",
     blurb: "Getting it running and keeping it running.",
     items: [
+      "AWS EC2",
+      "AWS S3",
       "GCP",
       "GKE / Kubernetes",
       "Docker & Docker Compose",

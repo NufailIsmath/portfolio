@@ -20,6 +20,8 @@ export const metadata: Metadata = {
     "LLM agents",
     "RAG",
     "DevOps",
+    "AWS EC2",
+    "AWS S3",
     "Docker",
     "Kubernetes",
     "NestJS",

@@ -36,7 +36,7 @@ const MARQUEE: { label: string; tag: "ai" | "chain" | "back" | "ops" }[] = [
   { label: "LLM agents", tag: "ai" },
   { label: "Solidity", tag: "chain" },
   { label: "NestJS", tag: "back" },
-  { label: "Docker", tag: "ops" },
+  { label: "AWS EC2", tag: "ops" },
   { label: "RAG + Qdrant", tag: "ai" },
   { label: "viem / wagmi", tag: "chain" },
   { label: "PostgreSQL", tag: "back" },
@@ -44,11 +44,12 @@ const MARQUEE: { label: string; tag: "ai" | "chain" | "back" | "ops" }[] = [
   { label: "Llama Guard 3", tag: "ai" },
   { label: "Foundry", tag: "chain" },
   { label: "Fastify", tag: "back" },
-  { label: "Linux servers", tag: "ops" },
+  { label: "Docker", tag: "ops" },
   { label: "Tool calling", tag: "ai" },
   { label: "On-chain forensics", tag: "chain" },
   { label: "NATS JetStream", tag: "back" },
-  { label: "GCP", tag: "ops" },
+  { label: "AWS S3", tag: "ops" },
+  { label: "Linux servers", tag: "ops" },
 ];
 
 function Arrow() {
