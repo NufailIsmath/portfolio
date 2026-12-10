@@ -3,8 +3,8 @@
 export const profile = {
   name: "M. Nufail Ismath",
   shortName: "Nufail",
-  role: "Senior Blockchain Developer",
-  subRole: "Full Stack & Backend Engineer",
+  role: "Senior Backend & Blockchain Engineer",
+  subRole: "AI Engineering · DevOps",
   location: "Colombo, Sri Lanka",
   timezone: "Asia/Colombo",
   tzLabel: "GMT+5:30",
@@ -20,15 +20,45 @@ export const profile = {
     medium: "https://medium.com/@nufailismath15",
   },
   headline:
-    "I design and ship blockchain systems — and the backends, databases and apps that make them production-ready.",
+    "I build AI agents, blockchain systems and the production backends and infrastructure that run them.",
   summary:
-    "Software engineer with 7 years of experience across blockchain, backend and full-stack development. I've delivered 10+ projects and owned multiple blockchain and backend systems end to end — from requirement gathering and architecture, through smart contracts and APIs, to deployment and server operations. Currently leading blockchain and backend work at Coding Legends and building Aegis, an AI-assisted blockchain forensics platform.",
+    "Software engineer with 7 years of experience across blockchain, backend and full-stack development. I've delivered 10+ projects and owned multiple blockchain and backend systems end to end — from requirement gathering and architecture, through smart contracts and APIs, to deployment and server operations. I build AI products too: LLM agents with tool calling, RAG over company knowledge and safety guardrails. I run what I build, from Docker and Kubernetes to server configuration and maintenance. Currently leading blockchain and backend work at Coding Legends and building Aegis, an AI-assisted blockchain forensics platform.",
 };
+
+// The four things I do. Shown near the top of the page so the mix is clear at a glance.
+export const focus = [
+  {
+    key: "AI",
+    title: "AI Engineering",
+    body: "LLM agents with tool calling, RAG pipelines with cited answers, and guardrails like Llama Guard 3.",
+    proof: { label: "LocalMind AI", href: "#localmind" },
+  },
+  {
+    key: "Blockchain",
+    title: "Blockchain",
+    body: "Smart contracts in Solidity, Web3 integrations, identity and asset tokenization, on-chain forensics.",
+    proof: { label: "Aegis · Clean ID", href: "#aegis" },
+  },
+  {
+    key: "Backend",
+    title: "Senior Backend",
+    body: "Node.js, NestJS and Fastify services, database architecture in PostgreSQL, event-driven systems.",
+    proof: { label: "AASL & IOM", href: "#work" },
+  },
+  {
+    key: "DevOps",
+    title: "DevOps",
+    body: "Docker, Kubernetes on GCP, server configuration, deployment and keeping production running.",
+    proof: { label: "Private IPFS on GKE", href: "#work" },
+  },
+];
+
+
 
 export const stats = [
   { value: "7+", label: "years building software" },
   { value: "10+", label: "projects delivered" },
-  { value: "4", label: "surfaces: chain · API · web · mobile" },
+  { value: "4", label: "disciplines: AI · blockchain · backend · DevOps" },
   { value: "2", label: "Web3 hackathons (ETHGlobal, FEVM)" },
 ];
 
@@ -142,6 +172,7 @@ export const projects: Project[] = [
     tagline: "AI work assistant — leave requests, HR approvals, email drafts and policy answers",
     period: "2026",
     role: "Architect & sole engineer",
+    featured: true,
     repo: "https://github.com/NufailIsmath/localMind-AI",
     context:
       "An AI work buddy for everyone at the company: request leave and check balances, let HR approve or reject requests, draft emails to the right people, and get step-by-step help on work issues grounded in company policy and regulations.",
@@ -167,7 +198,13 @@ export const projects: Project[] = [
       "Next.js 16",
       "Docker Compose",
     ],
-    tags: ["AI", "Backend", "Frontend"],
+    tags: ["AI", "Backend", "Frontend", "DevOps"],
+    architecture: [
+      { layer: "Client", items: ["Next.js chat UI", "Leave & HR panels", "Email cards"] },
+      { layer: "Agent", items: ["Orchestrator (LLM ⇄ tools)", "Tool registry + RBAC", "Llama Guard 3"] },
+      { layer: "Model", items: ["Roar AI (OpenAI-compatible)", "or local Ollama"] },
+      { layer: "Data", items: ["Qdrant vectors", "PostgreSQL + audit log", "HR sync outbox"] },
+    ],
   },
   {
     slug: "deedx",
@@ -276,6 +313,22 @@ export const projects: Project[] = [
 
 export const skills: { domain: string; blurb: string; items: string[] }[] = [
   {
+    domain: "AI Engineering",
+    blurb: "LLM agents, RAG and guardrails, with grounded, verifiable output.",
+    items: [
+      "Claude API",
+      "OpenAI-compatible APIs (Roar AI)",
+      "Local LLMs (Ollama)",
+      "RAG (embeddings + Qdrant)",
+      "Tool use & structured output",
+      "Guardrails (Llama Guard 3)",
+      "Prompt caching",
+      "Grounded / cited answers",
+      "Prompt-injection hardening",
+      "RAG evaluation (Hit@k, MRR)",
+    ],
+  },
+  {
     domain: "Blockchain & Web3",
     blurb:
       "Contracts, integrations and infrastructure across EVM and non-EVM chains.",
@@ -309,6 +362,18 @@ export const skills: { domain: string; blurb: string; items: string[] }[] = [
     ],
   },
   {
+    domain: "DevOps & Cloud",
+    blurb: "Getting it running and keeping it running.",
+    items: [
+      "GCP",
+      "GKE / Kubernetes",
+      "Docker & Docker Compose",
+      "Linux servers",
+      "Server config & maintenance",
+      "CI (GitHub Actions)",
+    ],
+  },
+  {
     domain: "Frontend & Mobile",
     blurb: "Product UIs on web and native mobile.",
     items: [
@@ -321,32 +386,6 @@ export const skills: { domain: string; blurb: string; items: string[] }[] = [
       "TanStack Query",
       "Zustand",
       "WebGL graphs (Sigma.js)",
-    ],
-  },
-  {
-    domain: "AI & LLMs",
-    blurb: "Putting LLMs into products with grounded, verifiable output.",
-    items: [
-      "Claude API",
-      "OpenAI-compatible APIs (Roar AI)",
-      "Local LLMs (Ollama)",
-      "RAG (embeddings + Qdrant)",
-      "Tool use & structured output",
-      "Guardrails (Llama Guard 3)",
-      "Prompt caching",
-      "Grounded / cited answers",
-      "Prompt-injection hardening",
-    ],
-  },
-  {
-    domain: "DevOps & Cloud",
-    blurb: "Getting it running and keeping it running.",
-    items: [
-      "GCP",
-      "GKE / Kubernetes",
-      "Docker",
-      "Server config & maintenance",
-      "CI (GitHub Actions)",
     ],
   },
   {
@@ -369,6 +408,7 @@ export const experience = [
           "Owned Clean ID and DEEDX across blockchain and backend — architecture, development and delivery.",
           "Led backend and complete database architecture for AASL & IOM; delivered a dynamic permit template architecture in two working days.",
           "Gather requirements directly with clients and handle DevOps: server configuration and maintenance.",
+          "Built LocalMind AI (CL Buddy), an AI work assistant for leave requests, HR approvals, email drafts and policy answers, using RAG, tool calling and Llama Guard 3.",
           "Moved backend work from Express to NestJS; create educational content and mentor teammates.",
         ],
       },

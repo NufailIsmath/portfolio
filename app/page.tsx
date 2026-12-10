@@ -2,6 +2,7 @@ import {
   achievements,
   education,
   experience,
+  focus,
   principles,
   profile,
   projects,
@@ -30,6 +31,26 @@ const MOBILE_FEATURES = [
   "Offline-aware data layer with TanStack Query; persisted Zustand stores",
 ];
 
+// The scrolling strip under the focus cards. `tag` picks the dot colour.
+const MARQUEE: { label: string; tag: "ai" | "chain" | "back" | "ops" }[] = [
+  { label: "LLM agents", tag: "ai" },
+  { label: "Solidity", tag: "chain" },
+  { label: "NestJS", tag: "back" },
+  { label: "Docker", tag: "ops" },
+  { label: "RAG + Qdrant", tag: "ai" },
+  { label: "viem / wagmi", tag: "chain" },
+  { label: "PostgreSQL", tag: "back" },
+  { label: "Kubernetes (GKE)", tag: "ops" },
+  { label: "Llama Guard 3", tag: "ai" },
+  { label: "Foundry", tag: "chain" },
+  { label: "Fastify", tag: "back" },
+  { label: "Linux servers", tag: "ops" },
+  { label: "Tool calling", tag: "ai" },
+  { label: "On-chain forensics", tag: "chain" },
+  { label: "NATS JetStream", tag: "back" },
+  { label: "GCP", tag: "ops" },
+];
+
 function Arrow() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -41,6 +62,7 @@ function Arrow() {
 export default function Home() {
   const aegis = projects.find((p) => p.slug === "aegis")!;
   const cleanId = projects.find((p) => p.slug === "clean-id")!;
+  const localmind = projects.find((p) => p.slug === "localmind-ai")!;
   const rest = projects.filter((p) => !p.featured);
 
   return (
@@ -104,10 +126,38 @@ export default function Home() {
         <section className="wrap stats reveal" aria-label="At a glance">
           {stats.map((s) => (
             <div key={s.label}>
-              <strong>{s.value}</strong>
+              <strong className="count">{s.value}</strong>
               <span>{s.label}</span>
             </div>
           ))}
+        </section>
+
+        <section className="wrap focus reveal" aria-label="What I do">
+          {focus.map((f) => (
+            <div key={f.key} className={`card tilt focus-card focus-${f.key.toLowerCase()}`}>
+              <span className={`tag tag-${f.key.toLowerCase()}`}>{f.key}</span>
+              <h3>{f.title}</h3>
+              <p className="muted small">{f.body}</p>
+              <a href={f.proof.href} className="link small">
+                {f.proof.label} <Arrow />
+              </a>
+            </div>
+          ))}
+        </section>
+
+        <section className="marquee reveal" aria-label="Technologies I work with">
+          <div className="marquee-track">
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1 || undefined}>
+                {MARQUEE.map((t) => (
+                  <li key={t.label} className={`mq-${t.tag}`}>
+                    <i aria-hidden />
+                    {t.label}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </section>
 
         {/* ─── About ─── */}
@@ -125,7 +175,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <aside className="card now">
+            <aside className="card tilt now">
               <span className="eyebrow">
                 <b className="dot" /> Currently building
               </span>
@@ -140,9 +190,10 @@ export default function Home() {
               <hr />
               <span className="eyebrow">Best fit</span>
               <ul className="fit">
-                <li>Senior Blockchain / Smart Contract Engineer</li>
                 <li>Senior Backend Engineer (Node / NestJS)</li>
-                <li>Full-stack Web3 Engineer</li>
+                <li>AI Engineer (LLM agents, RAG, guardrails)</li>
+                <li>Senior Blockchain / Smart Contract Engineer</li>
+                <li>Backend + DevOps / Platform Engineer</li>
               </ul>
             </aside>
           </div>
@@ -158,7 +209,7 @@ export default function Home() {
           />
           <div className="grid-skills">
             {skills.map((g) => (
-              <div key={g.domain} className="card skill reveal">
+              <div key={g.domain} className="card tilt skill reveal">
                 <h3>{g.domain}</h3>
                 <p className="muted small">{g.blurb}</p>
                 <div className="stack">
@@ -177,7 +228,7 @@ export default function Home() {
             index={3}
             title={TITLES[2]}
             prev={prevOf(2)}
-            kicker="Case studies of systems I've architected and shipped, covering smart contracts, backends, infrastructure and apps."
+            kicker="Case studies of systems I've architected and shipped, covering AI agents, smart contracts, backends, infrastructure and apps."
           />
 
           <article id="aegis" className="feature reveal">
@@ -222,6 +273,53 @@ export default function Home() {
                 <span key={s}>{s}</span>
               ))}
             </div>
+          </article>
+
+          <article id="localmind" className="feature reveal">
+            <div className="feature-head">
+              <div>
+                <span className="eyebrow">Featured · AI · {localmind.period}</span>
+                <h3>{localmind.name}</h3>
+                <p className="project-tagline">{localmind.tagline}</p>
+              </div>
+              <span className="role mono">{localmind.role}</span>
+            </div>
+            <p className="feature-context">{localmind.context}</p>
+            <div className="feature-body">
+              <ul className="ticks">
+                {localmind.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+              <div className="arch" aria-label="LocalMind AI architecture">
+                <span className="eyebrow">Architecture</span>
+                {localmind.architecture!.map((l, i) => (
+                  <div key={l.layer} className="arch-layer">
+                    <span className="arch-name mono">{l.layer}</span>
+                    <div className="arch-items">
+                      {l.items.map((it) => (
+                        <span key={it}>{it}</span>
+                      ))}
+                    </div>
+                    {i < localmind.architecture!.length - 1 && <span className="arch-arrow" aria-hidden />}
+                  </div>
+                ))}
+                <p className="small muted arch-note">
+                  A Fastify modular monolith. The model only proposes actions; people submit, and HR approves, so a
+                  prompt-injected document can&apos;t change anything on its own.
+                </p>
+              </div>
+            </div>
+            <div className="stack">
+              {localmind.stack.map((s) => (
+                <span key={s}>{s}</span>
+              ))}
+            </div>
+            {localmind.repo && (
+              <a href={localmind.repo} className="link" target="_blank" rel="noopener">
+                View on GitHub <Arrow />
+              </a>
+            )}
           </article>
 
           <article className="feature feature-alt reveal">
@@ -379,7 +477,7 @@ export default function Home() {
           <BlockHeader index={7} title={TITLES[6]} prev={prevOf(6)} />
           <div className="contact reveal">
             <div>
-              <h3 className="contact-title">Hiring for a remote blockchain or backend role? Let's talk.</h3>
+              <h3 className="contact-title">Hiring for a remote AI, blockchain, backend or DevOps role? Let's talk.</h3>
               <p className="muted">
                 I'm available for full-time and contract work with remote teams. I usually reply within a day.
               </p>

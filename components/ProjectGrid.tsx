@@ -31,7 +31,7 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
       </div>
       <div className="grid-projects">
         {shown.map((p) => (
-          <article key={p.slug} className="card project">
+          <article key={p.slug} className="card tilt project">
             <div className="project-top">
               <span className="mono muted small">{p.period}</span>
               <span className="tags">

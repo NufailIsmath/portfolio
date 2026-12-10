@@ -60,8 +60,8 @@ export default function Nav() {
             Hire me
           </a>
         </div>
+        <div className="nav-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden />
       </div>
-      <div className="nav-progress" style={{ transform: `scaleX(${progress})` }} aria-hidden />
     </header>
   );
 }
