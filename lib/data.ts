@@ -109,6 +109,7 @@ export const projects: Project[] = [
       "Anthropic Claude API",
       "Sigma.js",
       "Nx monorepo",
+      "AWS EC2",
     ],
     tags: ["Blockchain", "Backend", "AI", "Frontend"],
     architecture: [
@@ -163,6 +164,7 @@ export const projects: Project[] = [
       "TanStack Query",
       "Zustand",
       "NativeWind",
+      "AWS EC2",
     ],
     tags: ["Blockchain", "Backend", "Mobile"],
   },
@@ -197,6 +199,7 @@ export const projects: Project[] = [
       "PostgreSQL",
       "Next.js 16",
       "Docker Compose",
+      "AWS EC2",
     ],
     tags: ["AI", "Backend", "Frontend", "DevOps"],
     architecture: [
@@ -226,6 +229,7 @@ export const projects: Project[] = [
       "MongoDB",
       "ethers / viem",
       "Next.js",
+      "AWS EC2",
     ],
     tags: ["Blockchain", "Backend"],
   },
@@ -241,7 +245,7 @@ export const projects: Project[] = [
     highlights: [
       "Delivered a Dynamic Template Architecture for permits — the project's key requirement — in two working days, letting new permit types be defined without code changes.",
       "Migrated the team's backend approach from Express to NestJS for stronger modularity and maintainability.",
-      "Ran DevOps for the projects: server configuration, deployment and maintenance.",
+      "Ran DevOps for the projects on AWS EC2: server configuration, deployment and maintenance.",
     ],
     stack: [
       "NestJS",
@@ -249,6 +253,7 @@ export const projects: Project[] = [
       "PostgreSQL",
       "Database design",
       "Linux servers",
+      "AWS EC2",
     ],
     tags: ["Backend", "DevOps"],
   },
@@ -264,7 +269,7 @@ export const projects: Project[] = [
       "Wrote the DePro contract: certificate issuance, profile creation and claims management.",
       "Built the blockchain integration and a relayer service so users could transact without handling gas.",
     ],
-    stack: ["Solidity", "NFTs", "Relayer", "Node.js", "IPFS"],
+    stack: ["Solidity", "NFTs", "Relayer", "Node.js", "IPFS", "AWS EC2"],
     tags: ["Blockchain", "Backend"],
   },
   {
@@ -293,7 +298,7 @@ export const projects: Project[] = [
     highlights: [
       "Listened to wallet addresses for incoming payments via Moralis, verified price and currency on-chain and updated order state in MongoDB.",
     ],
-    stack: ["Node.js", "Moralis", "MongoDB", "Web3"],
+    stack: ["Node.js", "Moralis", "MongoDB", "Web3", "AWS EC2"],
     tags: ["Backend", "Blockchain"],
   },
   {
@@ -306,7 +311,7 @@ export const projects: Project[] = [
     highlights: [
       "Designed and built the app's UI in Flutter/Dart and integrated Twilio video for consultations, on a .NET backend.",
     ],
-    stack: ["Flutter", "Dart", ".NET", "Twilio"],
+    stack: ["Flutter", "Dart", ".NET", "Twilio", "AWS EC2"],
     tags: ["Mobile"],
   },
 ];
@@ -409,7 +414,7 @@ export const experience = [
           "Lead blockchain initiatives from concept to delivery while owning backend development and database architecture across multiple projects.",
           "Owned Clean ID and DEEDX across blockchain and backend — architecture, development and delivery.",
           "Led backend and complete database architecture for AASL & IOM; delivered a dynamic permit template architecture in two working days.",
-          "Gather requirements directly with clients and handle DevOps: server configuration and maintenance.",
+          "Gather requirements directly with clients and handle DevOps: server configuration and maintenance on AWS EC2.",
           "Built LocalMind AI (CL Buddy), an AI work assistant for leave requests, HR approvals, email drafts and policy answers, using RAG, tool calling and Llama Guard 3.",
           "Moved backend work from Express to NestJS; create educational content and mentor teammates.",
         ],
