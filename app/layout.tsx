@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "./glass.css";
+import "./motion.css";
+import GlassLight from "@/components/GlassLight";
+import Motion from "@/components/Motion";
 import { profile } from "@/lib/data";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -48,7 +52,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <div className="ambient" aria-hidden>
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+        <GlassLight />
+        <Motion />
+        {children}
+      </body>
     </html>
   );
 }

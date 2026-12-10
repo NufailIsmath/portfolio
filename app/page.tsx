@@ -31,6 +31,26 @@ const MOBILE_FEATURES = [
   "Offline-aware data layer with TanStack Query; persisted Zustand stores",
 ];
 
+// The scrolling strip under the focus cards. `tag` picks the dot colour.
+const MARQUEE: { label: string; tag: "ai" | "chain" | "back" | "ops" }[] = [
+  { label: "LLM agents", tag: "ai" },
+  { label: "Solidity", tag: "chain" },
+  { label: "NestJS", tag: "back" },
+  { label: "Docker", tag: "ops" },
+  { label: "RAG + Qdrant", tag: "ai" },
+  { label: "viem / wagmi", tag: "chain" },
+  { label: "PostgreSQL", tag: "back" },
+  { label: "Kubernetes (GKE)", tag: "ops" },
+  { label: "Llama Guard 3", tag: "ai" },
+  { label: "Foundry", tag: "chain" },
+  { label: "Fastify", tag: "back" },
+  { label: "Linux servers", tag: "ops" },
+  { label: "Tool calling", tag: "ai" },
+  { label: "On-chain forensics", tag: "chain" },
+  { label: "NATS JetStream", tag: "back" },
+  { label: "GCP", tag: "ops" },
+];
+
 function Arrow() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -106,7 +126,7 @@ export default function Home() {
         <section className="wrap stats reveal" aria-label="At a glance">
           {stats.map((s) => (
             <div key={s.label}>
-              <strong>{s.value}</strong>
+              <strong className="count">{s.value}</strong>
               <span>{s.label}</span>
             </div>
           ))}
@@ -114,7 +134,7 @@ export default function Home() {
 
         <section className="wrap focus reveal" aria-label="What I do">
           {focus.map((f) => (
-            <div key={f.key} className={`card focus-card focus-${f.key.toLowerCase()}`}>
+            <div key={f.key} className={`card tilt focus-card focus-${f.key.toLowerCase()}`}>
               <span className={`tag tag-${f.key.toLowerCase()}`}>{f.key}</span>
               <h3>{f.title}</h3>
               <p className="muted small">{f.body}</p>
@@ -123,6 +143,21 @@ export default function Home() {
               </a>
             </div>
           ))}
+        </section>
+
+        <section className="marquee reveal" aria-label="Technologies I work with">
+          <div className="marquee-track">
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1 || undefined}>
+                {MARQUEE.map((t) => (
+                  <li key={t.label} className={`mq-${t.tag}`}>
+                    <i aria-hidden />
+                    {t.label}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </section>
 
         {/* ─── About ─── */}
@@ -140,7 +175,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <aside className="card now">
+            <aside className="card tilt now">
               <span className="eyebrow">
                 <b className="dot" /> Currently building
               </span>
@@ -174,7 +209,7 @@ export default function Home() {
           />
           <div className="grid-skills">
             {skills.map((g) => (
-              <div key={g.domain} className="card skill reveal">
+              <div key={g.domain} className="card tilt skill reveal">
                 <h3>{g.domain}</h3>
                 <p className="muted small">{g.blurb}</p>
                 <div className="stack">
