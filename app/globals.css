@@ -537,6 +537,36 @@ kbd {
   }
 }
 
+/* ───────── Focus areas ───────── */
+.focus {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.focus-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.focus-card h3 {
+  font-size: 1.1rem;
+}
+.focus-card .link {
+  margin-top: auto;
+}
+@media (max-width: 900px) {
+  .focus {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .focus {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ───────── Sections & block headers ───────── */
 .section {
   padding-block: clamp(3.5rem, 8vw, 6rem) 0;
@@ -1462,4 +1492,8 @@ kbd {
     box-shadow: none;
     break-inside: avoid;
   }
+}
+
+.feature > .link {
+  margin-top: 1rem;
 }

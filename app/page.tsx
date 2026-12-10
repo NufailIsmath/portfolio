@@ -2,6 +2,7 @@ import {
   achievements,
   education,
   experience,
+  focus,
   principles,
   profile,
   projects,
@@ -41,6 +42,7 @@ function Arrow() {
 export default function Home() {
   const aegis = projects.find((p) => p.slug === "aegis")!;
   const cleanId = projects.find((p) => p.slug === "clean-id")!;
+  const localmind = projects.find((p) => p.slug === "localmind-ai")!;
   const rest = projects.filter((p) => !p.featured);
 
   return (
@@ -110,6 +112,19 @@ export default function Home() {
           ))}
         </section>
 
+        <section className="wrap focus reveal" aria-label="What I do">
+          {focus.map((f) => (
+            <div key={f.key} className={`card focus-card focus-${f.key.toLowerCase()}`}>
+              <span className={`tag tag-${f.key.toLowerCase()}`}>{f.key}</span>
+              <h3>{f.title}</h3>
+              <p className="muted small">{f.body}</p>
+              <a href={f.proof.href} className="link small">
+                {f.proof.label} <Arrow />
+              </a>
+            </div>
+          ))}
+        </section>
+
         {/* ─── About ─── */}
         <section id="about" className="wrap section">
           <BlockHeader index={1} title={TITLES[0]} prev={prevOf(0)} />
@@ -140,9 +155,10 @@ export default function Home() {
               <hr />
               <span className="eyebrow">Best fit</span>
               <ul className="fit">
-                <li>Senior Blockchain / Smart Contract Engineer</li>
                 <li>Senior Backend Engineer (Node / NestJS)</li>
-                <li>Full-stack Web3 Engineer</li>
+                <li>AI Engineer (LLM agents, RAG, guardrails)</li>
+                <li>Senior Blockchain / Smart Contract Engineer</li>
+                <li>Backend + DevOps / Platform Engineer</li>
               </ul>
             </aside>
           </div>
@@ -177,7 +193,7 @@ export default function Home() {
             index={3}
             title={TITLES[2]}
             prev={prevOf(2)}
-            kicker="Case studies of systems I've architected and shipped, covering smart contracts, backends, infrastructure and apps."
+            kicker="Case studies of systems I've architected and shipped, covering AI agents, smart contracts, backends, infrastructure and apps."
           />
 
           <article id="aegis" className="feature reveal">
@@ -222,6 +238,53 @@ export default function Home() {
                 <span key={s}>{s}</span>
               ))}
             </div>
+          </article>
+
+          <article id="localmind" className="feature reveal">
+            <div className="feature-head">
+              <div>
+                <span className="eyebrow">Featured · AI · {localmind.period}</span>
+                <h3>{localmind.name}</h3>
+                <p className="project-tagline">{localmind.tagline}</p>
+              </div>
+              <span className="role mono">{localmind.role}</span>
+            </div>
+            <p className="feature-context">{localmind.context}</p>
+            <div className="feature-body">
+              <ul className="ticks">
+                {localmind.highlights.map((h) => (
+                  <li key={h}>{h}</li>
+                ))}
+              </ul>
+              <div className="arch" aria-label="LocalMind AI architecture">
+                <span className="eyebrow">Architecture</span>
+                {localmind.architecture!.map((l, i) => (
+                  <div key={l.layer} className="arch-layer">
+                    <span className="arch-name mono">{l.layer}</span>
+                    <div className="arch-items">
+                      {l.items.map((it) => (
+                        <span key={it}>{it}</span>
+                      ))}
+                    </div>
+                    {i < localmind.architecture!.length - 1 && <span className="arch-arrow" aria-hidden />}
+                  </div>
+                ))}
+                <p className="small muted arch-note">
+                  A Fastify modular monolith. The model only proposes actions; people submit, and HR approves, so a
+                  prompt-injected document can&apos;t change anything on its own.
+                </p>
+              </div>
+            </div>
+            <div className="stack">
+              {localmind.stack.map((s) => (
+                <span key={s}>{s}</span>
+              ))}
+            </div>
+            {localmind.repo && (
+              <a href={localmind.repo} className="link" target="_blank" rel="noopener">
+                View on GitHub <Arrow />
+              </a>
+            )}
           </article>
 
           <article className="feature feature-alt reveal">
@@ -379,7 +442,7 @@ export default function Home() {
           <BlockHeader index={7} title={TITLES[6]} prev={prevOf(6)} />
           <div className="contact reveal">
             <div>
-              <h3 className="contact-title">Hiring for a remote blockchain or backend role? Let's talk.</h3>
+              <h3 className="contact-title">Hiring for a remote AI, blockchain, backend or DevOps role? Let's talk.</h3>
               <p className="muted">
                 I'm available for full-time and contract work with remote teams. I usually reply within a day.
               </p>

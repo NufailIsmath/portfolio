@@ -23,6 +23,7 @@ export default function CommandPalette() {
     return [
       ...sections.map((s) => ({ id: s.id, label: `Go to ${s.label}`, hint: "Navigate", run: go(s.id) })),
       { id: "aegis", label: "Open Aegis case study", hint: "Project", run: go("aegis") },
+      { id: "localmind", label: "Open LocalMind AI case study", hint: "Project", run: go("localmind") },
       {
         id: "copy",
         label: "Copy email address",
