@@ -68,9 +68,10 @@ export default function Nav() {
   return (
     <header className={`nav ${scrolled ? "scrolled" : ""}`}>
       <div className="nav-inner">
-        <a href="#top" className="brand" onClick={() => go("")}>
-          <span className="brand-mark mono" aria-hidden>
-            NI
+        <a href="#top" className="brand" aria-label={`${profile.name}, back to top`} onClick={() => go("")}>
+          <span className="brand-mark brand-avatar" aria-hidden>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/avatar.webp" alt="" width={32} height={32} decoding="async" />
           </span>
           <span className="brand-name">{profile.name}</span>
         </a>
